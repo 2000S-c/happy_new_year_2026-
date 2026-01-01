@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .year-2025 {
+            font-size: 120px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 30px;
+            animation: fadeOutUp 2s ease-in-out 3s forwards;
+        }
+
+        .ending-text {
+            font-size: 48px;
+            color: #ff6b6b;
+            margin-bottom: 50px;
+            animation: slideIn 1s ease-in-out 2s forwards;
+            opacity: 0;
+        }
+
+        .year-2026 {
+            font-size: 150px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: zoomIn 1.5s ease-in-out 5s forwards;
+            opacity: 0;
+            margin-top: 20px;
+        }
+
+        .happy-text {
+            font-size: 60px;
+            color: #ffd93d;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-in-out 5s forwards;
+            opacity: 0;
+        }
+
+        .fireworks {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff6b6b;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes fadeOutUp {
+            to {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .audio-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <button class="audio-toggle" onclick="toggleAudio()">🔊 Music ON</button>
+    
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="year-2025">2025</div>
+        <div class="ending-text">is ending...</div>
+        <div class="happy-text">🎉 HAPPY NEW YEAR 🎉</div>
+        <div class="year-2026">2026</div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const toggleBtn = document.querySelector('.audio-toggle');
+        let isPlaying = true;
+
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                toggleBtn.textContent = '🔇 Music OFF';
+                isPlaying = false;
+            } else {
+                audio.play();
+                toggleBtn.textContent = '🔊 Music ON';
+                isPlaying = true;
+            }
+        }
+
+        function createFireworks() {
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4ecdc4', '#a8e6cf'];
+            const firework = document.createElement('div');
+            firework.className = 'fireworks';
+            firework.style.left = Math.random() * window.innerWidth + 'px';
+            firework.style.top = Math.random() * window.innerHeight + 'px';
+            firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const tx = (Math.random() - 0.5) * 200;
+            const ty = (Math.random() - 0.5) * 200;
+            
+            firework.style.setProperty('--tx', tx + 'px');
+            firework.style.setProperty('--ty', ty + 'px');
+            firework.style.animation = `burst 1s ease-out forwards`;
+            
+            document.body.appendChild(firework);
+            
+            setTimeout(() => firework.remove(), 1000);
+        }
+
+        // Start animation and music
+        window.addEventListener('load', () => {
+            audio.play();
+        });
+
+        // Create fireworks after 5 seconds (when 2026 appears)
+        setInterval(() => {
+            if (Date.now() > 5000) {
+                createFireworks();
+            }
+        }, 200);
+    </script>
+</body>
+</html>
